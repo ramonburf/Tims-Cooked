@@ -11,6 +11,10 @@ A read-only review of public project documentation, release notes, X posts, and 
   - Maintainer's iPhone 11 / `24A446` report: https://github.com/Xplo8E/Liter8/blob/main/docs/runs/IOS_27_24A446_TFP0.md
   - Release notes: https://github.com/Xplo8E/Liter8/releases/tag/v0.4.0
 
+- **A separate public IOSurface write-up claims a target-matched UAF, but not kernel R/W.** `RussPalms/Tims-Cooked_dev` says its IOSurface notifier finding was statically mapped and empirically reproduced on iPhone 17 Pro / iOS 27.0.1 / `24A446`; it also lists iPhone 13 Pro on iOS 27.0 / `24A5390f`, a different build. The report's stated ceiling is a PAC-constrained controlled kernel read or panic, not read/write. Its README separately says a socket-buffer race was observed on hardware but conversion to controlled R/W had not started. These remain the authors' claims; they were not independently reproduced here.
+  - IOSurface report: https://github.com/RussPalms/Tims-Cooked_dev/blob/main/analysis/iosurface-notify-uaf-CVE-2026-112477.md
+  - Repository README/status: https://github.com/RussPalms/Tims-Cooked_dev/blob/main/README.md
+
 - **Other iOS 27 kernel R/W claims remain unverified as public releases in this review.** A Calif-linked X announcement was followed by a delay post; another researcher claimed stable R/W but explicitly said there was no PoC. No target-compatible release was found.
   - X announcement: https://x.com/pwnlambda/status/2117668187873448013
   - X delay post: https://x.com/pwnlambda/status/2121293499371008183
@@ -24,7 +28,7 @@ A read-only review of public project documentation, release notes, X posts, and 
 
 ## Assessment
 
-No public kernel R/W release with verified support for this project's iPhone 13 Pro or iPhone 17 Pro targets was found. The public Liter8 report is device-specific and its documented restore workflow is destructive. The Apple advisory is prior art only; a shared component, CVE, or race label does not establish identity with a local candidate. No local finding, kernel R/W primitive, exploit, or jailbreak is claimed.
+No public controlled kernel R/W release with verified support for this project's iPhone 13 Pro or iPhone 17 Pro targets was found. The separate IOSurface write-up is directly relevant to the 17 Pro build but explicitly stops short of R/W; the 13 Pro build it lists is `24A5390f`, not `24A446`. The public Liter8 report is device-specific and its documented restore workflow is destructive. The Apple advisory is prior art only; a shared component, CVE, or race label does not establish identity with a local candidate. No local finding, kernel R/W primitive, exploit, or jailbreak is claimed.
 
 ## Safety
 
