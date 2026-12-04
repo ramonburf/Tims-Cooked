@@ -24,6 +24,12 @@ A read-only review of public project documentation, release notes, X posts, and 
   - Current project assessment: https://github.com/ramonburf/Tims-Cooked/blob/main/analysis/socket-uaf-CVE-2026-112514.md
   - Separate repository README: https://github.com/RussPalms/Tims-Cooked_dev/blob/main/README.md
 
+- **CVE-2026-112507 is an official kernel out-of-bounds-write fix, but its public subsystem mapping and reachability are unresolved.** Apple's advisory says an app may be able to write kernel memory and that improved bounds checking addresses the issue, but does not name the subsystem.[1] This project's IOHIDFamily diff note identifies four changed accessors but finds no static entry/caller and establishes no app reachability.[2] A separate project labels an IPC port-request-table OOB path as CVE-2026-112507 and reports that candidate dead under its own tests; its status names `iPhone17,2`, not this project's `iPhone18,1` target.[3] The public mappings conflict, and neither report establishes a controlled kernel write on the user's target.[2][3] The advisory's broad “write kernel memory” impact is not proof of arbitrary R/W.[1]
+  - Apple advisory: https://support.apple.com/en-us/149230
+  - IOHIDFamily diff/reachability note: https://github.com/ramonburf/Tims-Cooked/blob/main/research-updates/2026-11-21-iohid-oob-fix-sites.md
+  - Separate project's self-reported status: https://github.com/AzozzALFiras/iOS-Research/blob/main/STATUS.md
+  - Cited cross-check: [CVE-2026-112507 mapping](2026-12-04-cve-112507-mapping.md)
+
 - **Other iOS 27 kernel R/W claims remain unverified as public releases in this review.** A Calif-linked X announcement was followed by a delay post; another researcher claimed stable R/W but explicitly said there was no PoC. No target-compatible release was found.
   - X announcement: https://x.com/pwnlambda/status/2117668187873448013
   - X delay post: https://x.com/pwnlambda/status/2121293499371008183
@@ -37,8 +43,14 @@ A read-only review of public project documentation, release notes, X posts, and 
 
 ## Assessment
 
-No public controlled kernel R/W release with verified support for this project's iPhone 13 Pro or iPhone 17 Pro targets was found. The separate IOSurface write-up is directly relevant to the 17 Pro build but conflicts with this project's later assessment and explicitly stops short of R/W; the 13 Pro build it lists is `24A5390f`, not `24A446`. Apple confirms a separate Kernel UAF CVE-2026-112514 but does not establish the socket-buffer mapping. The public Liter8 report is device-specific and its documented restore workflow is destructive. No local finding, kernel R/W primitive, exploit, or jailbreak is claimed.
+No public controlled kernel R/W release with verified support for this project's iPhone 13 Pro or iPhone 17 Pro targets was found. The separate IOSurface write-up is directly relevant to the 17 Pro build but conflicts with this project's later assessment and explicitly stops short of R/W; the 13 Pro build it lists is `24A5390f`, not `24A446`. Apple confirms Kernel CVEs 112514 and 112507, but the socket mapping for 112514 and the public subsystem/reachability claims for 112507 remain unverified or conflicting. The public Liter8 report is device-specific and its documented restore workflow is destructive. No local finding, kernel R/W primitive, exploit, or jailbreak is claimed.
 
 ## Safety
 
 Do not test or port Liter8 or the external crash PoCs. No device testing is authorized until the user explicitly says the MacBook is connected and ready for IPA testing on the iPhone 13 Pro, and the existing safety gates are met. Preserve device data.
+
+## Sources
+
+[1] https://support.apple.com/en-us/149230 — Apple security releases: iOS 27.2
+[2] https://github.com/ramonburf/Tims-Cooked/blob/main/research-updates/2026-11-21-iohid-oob-fix-sites.md — IOHIDFamily fix sites and reachability assessment
+[3] https://github.com/AzozzALFiras/iOS-Research/blob/main/STATUS.md — Azozz iOS research status
