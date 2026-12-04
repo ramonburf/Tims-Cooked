@@ -30,6 +30,8 @@ A read-only review of public project documentation, release notes, X posts, and 
   - Separate project's self-reported status: https://github.com/AzozzALFiras/iOS-Research/blob/main/STATUS.md
   - Cited cross-check: [CVE-2026-112507 mapping](2026-12-04-cve-112507-mapping.md)
 
+- **CVE-2026-112474 has an exact-target public claim, but the stated result is not arbitrary R/W.** A public repo says it tested `iPhone18,1` on build `24A446` and records an IPC-entry UAF/stale-entry write, explicitly with no arbitrary read/write and no standalone PoC. Treat this as the author's report, not independent reproduction; see the [target-match cross-check](2026-12-04-cve-112474-target-match.md).
+
 - **Other iOS 27 kernel R/W claims remain unverified as public releases in this review.** A Calif-linked X announcement was followed by a delay post; another researcher claimed stable R/W but explicitly said there was no PoC. No target-compatible release was found.
   - X announcement: https://x.com/pwnlambda/status/2117668187873448013
   - X delay post: https://x.com/pwnlambda/status/2121293499371008183
