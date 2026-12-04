@@ -32,6 +32,8 @@ A read-only review of public project documentation, release notes, X posts, and 
 
 - **CVE-2026-112474 has an exact-target public claim, but the stated result is not arbitrary R/W.** A public repo says it tested `iPhone18,1` on build `24A446` and records an IPC-entry UAF/stale-entry write, explicitly with no arbitrary read/write and no standalone PoC. Treat this as the author's report, not independent reproduction; see the [target-match cross-check](2026-12-04-cve-112474-target-match.md).
 
+- **CVE-2026-84495 is another Kernel UAF lead, not a verified R/W release.** Apple records kernel-memory-write impact; a public status page says the component and zone are unknown, requires a kernelcache diff, and leaves the lead unconfirmed. No target-specific PoC or controlled R/W was verified; see the [triage](2026-12-04-cve-84495-triage.md).
+
 - **Other iOS 27 kernel R/W claims remain unverified as public releases in this review.** A Calif-linked X announcement was followed by a delay post; another researcher claimed stable R/W but explicitly said there was no PoC. No target-compatible release was found.
   - X announcement: https://x.com/pwnlambda/status/2117668187873448013
   - X delay post: https://x.com/pwnlambda/status/2121293499371008183
