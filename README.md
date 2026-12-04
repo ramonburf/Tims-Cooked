@@ -4,7 +4,7 @@ Tims Cooked is an exploratory iOS security-research harness and analysis reposit
 
 ## Current status
 
-A 2026-11-28 static and host-mock review of the NECP probe on iPhone18,1/build `24A446` found that the probe's selected action does not reach the handler it was meant to assess. A separate candidate path remains incompletely traced, so no device test was justified. The host build redirected all syscall calls to a mock and verified the mock symbol instead of a real syscall; it exercised userspace control flow only. No kernel behavior, vulnerability, or primitive is established; see the [NECP probe safety review](research-updates/2026-11-28-necp-probe-safety-review.md).
+A 2026-11-28 static and host-mock review of the NECP probe on iPhone18,1/build `24A446` found that the probe's selected action does not reach the handler it was meant to assess. Further static review shows omitting the optional result buffer still enters core request processing, so it is not a safe bypass. The candidate path remains incompletely traced and no device test was justified. The host build redirected all syscall calls to a mock and verified the mock symbol instead of a real syscall; it exercised userspace control flow only. No kernel behavior, vulnerability, or primitive is established; see the [NECP probe safety review](research-updates/2026-11-28-necp-probe-safety-review.md).
 
 A bounded 2026-11-25 app test on iPhone18,1/build `24A446` confirmed only a userland self-memory control and one ANE service open; the attempted decmpfs routes produced no data-bearing readback, and decoder entry remains unproven. No kernel primitive or exploit is established; see the [device-probe batch](research-updates/2026-11-25-device-probe-batch.md).
 
@@ -14,7 +14,7 @@ Start with the relevant notes under [`analysis/`](analysis/) and distinguish con
 
 ## Latest research update — 2026-11-28
 
-A static and host-mock review of the NECP probe on iPhone18,1/build `24A446` found that its selected action does not reach the handler it was intended to assess. A separate candidate path remains incompletely traced, so no device test was justified. The mock binary redirected syscall calls to a stub and passed symbol inspection; it tested userspace control flow only. No kernel behavior, vulnerability, or primitive is established. See the [NECP probe safety review](research-updates/2026-11-28-necp-probe-safety-review.md).
+A static and host-mock review of the NECP probe on iPhone18,1/build `24A446` found that its selected action does not reach the handler it was intended to assess. Further static review shows omitting the optional result buffer still enters core request processing, so it is not a safe bypass. The candidate path remains incompletely traced and no device test was justified. The mock binary redirected syscall calls to a stub and passed symbol inspection; it tested userspace control flow only. No kernel behavior, vulnerability, or primitive is established. See the [NECP probe safety review](research-updates/2026-11-28-necp-probe-safety-review.md).
 
 ### Previous research update — 2026-11-25
 

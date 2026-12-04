@@ -12,7 +12,7 @@ Static review of the NECP probe source against the exact iPhone18,1 / iOS 27.0.1
 
 ## Assessment and limits
 
-This review does not establish a vulnerability, memory corruption, kernel read/write primitive, exploit, or jailbreak. The mock is not evidence about kernel behavior. The selector mismatch and unresolved helper/reachability analysis mean that changing the action or buffer and running the probe on a device is not justified. A device test remains gated on complete exact-build dataflow, credible ordinary-app ingress to the exact path, an independent oracle, and a reachable authorized host.
+This review does not establish a vulnerability, memory corruption, kernel read/write primitive, exploit, or jailbreak. The mock is not evidence about kernel behavior. The selector mismatch, unresolved helper/reachability analysis, and call order—core processing runs before optional output-buffer validation—mean that changing the action or buffer, or omitting the optional buffer, is not a safe basis for a device run. A device test remains gated on complete exact-build dataflow, credible ordinary-app ingress to the exact path, an independent oracle, and a reachable authorized host.
 
 ## Next work
 
