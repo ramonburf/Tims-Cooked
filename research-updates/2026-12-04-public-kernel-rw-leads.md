@@ -15,6 +15,15 @@ A read-only review of public project documentation, release notes, X posts, and 
   - IOSurface report: https://github.com/RussPalms/Tims-Cooked_dev/blob/main/analysis/iosurface-notify-uaf-CVE-2026-112477.md
   - Repository README/status: https://github.com/RussPalms/Tims-Cooked_dev/blob/main/README.md
 
+- **The IOSurface reports conflict on whether the UAF was reproduced.** The current `ramonburf/Tims-Cooked` analysis, updated Nov. 19, says the latest run showed registration state persisting after surface release and public-ID reuse, but did not prove a stale-client dereference; it marks the runtime UAF and primitive unverified. Thus the other repository's “empirically reproduced” claim is not corroborated by this project's later assessment. No reproduction was performed for this review.
+  - Current project analysis: https://github.com/ramonburf/Tims-Cooked/blob/main/analysis/iosurface-notify-uaf-CVE-2026-112477.md
+
+- **CVE-2026-112514 is a real Apple Kernel UAF advisory, but its socket-buffer mapping is not established here.** Apple says the issue was fixed in iOS 27.2 and may cause system termination or kernel-memory corruption; the advisory does not disclose the underlying socket-buffer path. The current project note marks the CVE mapping and trigger unverified and says earlier peer-delivery observations were confounded by ordinary file-descriptor reuse. The separate repository's README claims a socket race but says conversion to controlled R/W had not started. None establishes controlled kernel R/W.
+  - Apple advisory: https://support.apple.com/en-us/149230
+  - CVE record: https://cveawg.mitre.org/api/cve/CVE-2026-112514
+  - Current project assessment: https://github.com/ramonburf/Tims-Cooked/blob/main/analysis/socket-uaf-CVE-2026-112514.md
+  - Separate repository README: https://github.com/RussPalms/Tims-Cooked_dev/blob/main/README.md
+
 - **Other iOS 27 kernel R/W claims remain unverified as public releases in this review.** A Calif-linked X announcement was followed by a delay post; another researcher claimed stable R/W but explicitly said there was no PoC. No target-compatible release was found.
   - X announcement: https://x.com/pwnlambda/status/2117668187873448013
   - X delay post: https://x.com/pwnlambda/status/2121293499371008183
@@ -28,7 +37,7 @@ A read-only review of public project documentation, release notes, X posts, and 
 
 ## Assessment
 
-No public controlled kernel R/W release with verified support for this project's iPhone 13 Pro or iPhone 17 Pro targets was found. The separate IOSurface write-up is directly relevant to the 17 Pro build but explicitly stops short of R/W; the 13 Pro build it lists is `24A5390f`, not `24A446`. The public Liter8 report is device-specific and its documented restore workflow is destructive. The Apple advisory is prior art only; a shared component, CVE, or race label does not establish identity with a local candidate. No local finding, kernel R/W primitive, exploit, or jailbreak is claimed.
+No public controlled kernel R/W release with verified support for this project's iPhone 13 Pro or iPhone 17 Pro targets was found. The separate IOSurface write-up is directly relevant to the 17 Pro build but conflicts with this project's later assessment and explicitly stops short of R/W; the 13 Pro build it lists is `24A5390f`, not `24A446`. Apple confirms a separate Kernel UAF CVE-2026-112514 but does not establish the socket-buffer mapping. The public Liter8 report is device-specific and its documented restore workflow is destructive. No local finding, kernel R/W primitive, exploit, or jailbreak is claimed.
 
 ## Safety
 
