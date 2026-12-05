@@ -1,10 +1,10 @@
 # Public kernel R/W leads and scope — 2026-12-04
 
-Updated 2026-12-05 with the CVE-2026-112517 / IOSurface attribution check below.
+Updated 2026-12-05 with the CVE-2026-112516/112517 IOSurface attribution check below.
 
 ## Scope
 
-A read-only review of public project documentation, release notes, X posts, and Apple's iOS 27.2 security advisory. No device was contacted; no exploit or PoC was downloaded or run.
+A read-only review of public project documentation, release notes, X posts, and Apple's iOS 26.7.2 and 27.2 security advisories. No device was contacted; no exploit or PoC was downloaded or run.
 
 ## Findings
 
@@ -26,8 +26,10 @@ A read-only review of public project documentation, release notes, X posts, and 
   - Current project assessment: https://github.com/ramonburf/Tims-Cooked/blob/main/analysis/socket-uaf-CVE-2026-112514.md
   - Separate repository README: https://github.com/RussPalms/Tims-Cooked_dev/blob/main/README.md
 
-- **CVE-2026-112517 is separately listed under Kernel; its relation to a public IOSurface UAF attribution is unresolved.** Apple lists CVE-2026-112477 under IOSurface as a race fixed with improved locking and CVE-2026-112517 under Kernel as a UAF. A public status page groups an IOSurface UAF as “one of 112517/516/514” without identifying a specific CVE. That does not confirm a mapping; see the [CVE-2026-112517 mapping check](2026-12-05-cve-112517-iosurface-mapping.md).
+- **The Apple CVE mapping for the public IOSurface UAF candidate remains unresolved.** Apple lists CVE-2026-112477 under IOSurface as a race and CVE-2026-112516 and CVE-2026-112517 under Kernel as UAFs in the iOS 26.7.2 and 27.2 advisories. A public status page labels its IOSurface register-after-teardown UAF only as “one of 112517/516/514,” without selecting a CVE. These component and release notes do not identify the local candidate or its exact-build patch site; see the [CVE-2026-112516 and CVE-2026-112517 mapping check](2026-12-05-cve-112517-iosurface-mapping.md).
   - Apple advisory: https://support.apple.com/en-us/149230
+  - Earlier Apple advisory: https://support.apple.com/en-us/149227
+  - CVE-2026-112516 record: https://cveawg.mitre.org/api/cve/CVE-2026-112516
   - CVE record: https://cveawg.mitre.org/api/cve/CVE-2026-112517
   - Public status: https://github.com/AzozzALFiras/iOS-Research/blob/main/STATUS.md
 
